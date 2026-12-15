@@ -164,6 +164,7 @@ button{font:inherit;color:inherit}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0}
 .stats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .stats dt{font:700 28px/1.1 "Inter Tight",sans-serif;color:var(--g2)}.stats dd{margin:4px 0 0;font-size:13px;color:var(--mut);line-height:1.4}
+.viewtip{margin:0 0 14px;padding:8px 12px;border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:8px;background:var(--card);font-size:14px;line-height:1.55}
 .heroimg{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
 .heroimg svg{width:100%;height:auto;display:block}
 .heroimg figcaption{font-size:12.5px;color:var(--mut);margin-top:8px}
@@ -483,6 +484,7 @@ circle[data-cur]{filter:drop-shadow(0 0 3px var(--gc))}
 <li><b>예제</b>에서 다른 입력(최선·최악 등)을 고르거나 <b>입력 바꾸기</b>로 직접 넣어 실행.</li>
 <li><b>생각하며 보기</b>(T)를 켜면 → 를 누를 때 실행할 줄만 먼저 보여 줌 → 결과를 예상한 뒤 한 번 더 →.</li>
 <li><b>☆</b>(N) = 해답·최고 갱신 같은 사건으로 점프. 코드 줄 번호를 누르면 그 줄에서 멈춤. <b>빈칸 연습</b>(B)으로 코드를 가리고 떠올리기.</li>
+<li><b>권장 화면</b>: PC · FHD(1920×1080)에서 브라우저 배율 90%(Ctrl −) → 4단이 한 화면에 보임.</li>
 <li>그림 칸 탭: 순서도 · 메모리(스택·힙) · 도식(빅오 포함) · 실행 기록. 모든 단축키는 <b>?</b> 키.</li></ol></details>
       <div class="panel"><div class="ph"><strong>변수 · 호출 스택 · 출력</strong></div><div class="state" id="stateInfo"></div></div>
     </section>
@@ -1634,6 +1636,7 @@ function buildHome(){ const nMid=A.filter(a=>a.ch<=3).length; const el=$('#homeP
   el.innerHTML=`<div class="hero"><div><p class="eyebrow">${MODE==='prof'?'숭실대학교 컴퓨터학부 · 알고리즘 · 2026학년도 2학기':'알고리즘 · 중간·기말 범위 학습용'}</p>
 <h1>교재 코드를 한 줄씩 실행하며 보는 알고리즘</h1>
 <p class="lede">강의 교안 1~6장의 코드 ${A.length}개를 그대로 옮겨, 지금 실행 중인 줄과 배열 · 표 · 트리 · 그래프가 함께 바뀌는 모습을 보여 줍니다. 예제를 고르거나 입력을 직접 바꿔 다시 실행할 수 있습니다.</p>
+<p class="viewtip">💻 <b>권장 화면:</b> PC · FHD(1920×1080) 모니터에서 브라우저 배율 <b>90%</b>(Ctrl − 한 번)로 보면 코드 · 설명 · 변수 · 그림 <b>4단</b>이 한 화면에 다 들어옵니다.</p>
 <div class="cta"><a class="btnp" href="#a-${A[0].id}">1장부터 시작하기</a><a class="btns" href="#cat" id="toCat">코드 목록 보기</a><a class="btns" href="#about">소개</a></div>
 <dl class="stats"><div><dt>${A.length}</dt><dd>교재 코드<br>(중간 ${nMid} · 기말 ${A.length-nMid})</dd></div><div><dt>6</dt><dd>장<br>분석 · 분할정복 · DP · 탐욕 · 되추적 · 분기한정</dd></div><div><dt>5</dt><dd>그림 보기<br>자료구조 · 순서도 · 메모리 · 도식 · 기록</dd></div><div><dt>${A.filter(a=>a.params).length}</dt><dd>입력을 직접 바꿔 볼 수 있는 코드</dd></div></dl></div>
 <figure class="heroimg">${heroSVG}<figcaption>예: 2장 빠른 정렬의 partition. 왼쪽 연두 줄이 실행 중인 줄, 오른쪽은 그 순간의 배열 (보라 = pivot, 청록 = 비교 중).</figcaption></figure></div>
